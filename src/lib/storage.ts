@@ -1,6 +1,6 @@
 import { DEMO_INPUTS, EMPTY_INPUTS, type Inputs } from "./economics";
 
-const STORAGE_KEY = "all-in-web-kpi-inputs";
+const STORAGE_KEY = "all-in-web-kpi-inputs-v2";
 
 function parseInputs(value: unknown): Inputs | null {
   if (!value || typeof value !== "object") {
@@ -24,19 +24,14 @@ function parseInputs(value: unknown): Inputs | null {
     return null;
   }
 
-  let otherCosts = 0;
-  if (typeof record.otherCosts === "number") {
-    otherCosts = record.otherCosts;
-  } else if (typeof record.feePerLead === "number" && leadPrice > 0) {
-    otherCosts = (metaBudget / leadPrice) * record.feePerLead;
-  }
+  const feePerLead = typeof record.feePerLead === "number" ? record.feePerLead : 0;
 
   return {
     metaBudget,
     leadPrice,
     closeRate,
     aov,
-    otherCosts,
+    feePerLead,
     costPerCustomer,
   };
 }

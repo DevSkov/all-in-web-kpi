@@ -7,7 +7,7 @@ export function BreakEvenCards({ result }: { result: Economics }) {
     {
       question: "Hvor høj kan leadprisen blive, før budgettet ikke længere køber nok leads til break-even?",
       value: formatDkk(result.maxLeadPrice, 2),
-      copy: "Det er dækningsbidraget per lead. Alt derover betyder, at Meta-budget og andre udgifter ikke længere kan købe nok leads til at gå i nul.",
+      copy: "Det er dækningsbidraget per lead efter All-in-Webs leadpris. Alt derover betyder, at Meta-budgettet ikke længere kan købe nok leads til at gå i nul.",
     },
     {
       question:

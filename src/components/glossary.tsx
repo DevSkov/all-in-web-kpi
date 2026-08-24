@@ -2,14 +2,14 @@ import { Card } from "@/components/ui/card";
 
 const terms = [
   {
-    term: "Leadpris",
+    term: "Leadpris (Meta)",
     meaning:
-      "Samlet pris per lead. Antal leads er Meta-budget divideret med leadpris.",
+      "Hvad et lead koster i Meta. Antal leads er Meta-budget divideret med denne leadpris.",
   },
   {
-    term: "Andre udgifter",
+    term: "Leadpris til All-in-Web",
     meaning:
-      "Øvrige markedsføringsomkostninger i måneden ved siden af leadprisen — fx bureau, tools eller content.",
+      "Hvad du betaler All-in-Web per leveret lead. Den lægges oven i Meta-annoncerne i resultatopgørelsen.",
   },
   {
     term: "ROAS",
@@ -18,16 +18,16 @@ const terms = [
   {
     term: "CAC",
     meaning:
-      "Alle omkostninger (Meta + andre udgifter + kundeomkostning) per lukket kunde.",
+      "Alle omkostninger (Meta + All-in-Web + kundeomkostning) per lukket kunde.",
   },
   {
     term: "DB per lead",
     meaning:
-      "Omsætning per lead minus variable kundeomkostninger per lead. Meta og andre udgifter holdes ude, fordi de allerede er valgt.",
+      "Omsætning per lead minus All-in-Webs leadpris og variable kundeomkostninger per lead. Meta-budgettet holdes ude, fordi det allerede er valgt.",
   },
   {
     term: "Overskud",
-    meaning: "Omsætning minus Meta-budget, andre udgifter og omkostninger per kunde.",
+    meaning: "Omsætning minus Meta-budget, leadpris til All-in-Web og omkostninger per kunde.",
   },
   {
     term: "Sikkerhedsmargin",

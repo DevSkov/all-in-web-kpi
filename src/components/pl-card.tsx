@@ -17,7 +17,7 @@ export function PlCard({ inputs, result }: { inputs: Inputs; result: Economics }
   const rows = [
     { label: "Omsætning i måneden", value: result.revenue, tone: "revenue" },
     { label: "Meta-budget", value: inputs.metaBudget, tone: "cost" },
-    { label: "Andre udgifter", value: inputs.otherCosts, tone: "cost" },
+    { label: "Leadpris til All-in-Web", value: result.fee, tone: "cost" },
     { label: "Omkostninger per kunde", value: result.variable, tone: "cost" },
     { label: "Overskud", value: result.profit, tone: result.aboveBreakEven ? "profit" : "loss" },
   ] as const;
@@ -25,7 +25,7 @@ export function PlCard({ inputs, result }: { inputs: Inputs; result: Economics }
   const chartData = [
     { name: "Omsætning", beløb: result.revenue ?? 0 },
     { name: "Meta", beløb: inputs.metaBudget },
-    { name: "Andre", beløb: inputs.otherCosts },
+    { name: "All-in-Web", beløb: result.fee ?? 0 },
     { name: "Kundeomk.", beløb: result.variable ?? 0 },
     { name: "Overskud", beløb: result.profit ?? 0 },
   ];
@@ -35,7 +35,7 @@ export function PlCard({ inputs, result }: { inputs: Inputs; result: Economics }
       <p className="text-xs font-black uppercase text-phthalo">Resultat</p>
       <h2 className="display-font mt-1 text-2xl font-bold uppercase">Månedens økonomi</h2>
       <p className="mt-2 text-sm font-semibold text-muted">
-        Omsætning minus Meta-budget, andre udgifter og omkostninger per kunde.
+        Omsætning minus Meta-budget, leadpris til All-in-Web og omkostninger per kunde.
       </p>
 
       <div className="mt-5 grid gap-2">

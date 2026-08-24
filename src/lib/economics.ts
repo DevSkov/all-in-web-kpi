@@ -3,7 +3,7 @@ export type Inputs = {
   leadPrice: number;
   closeRate: number;
   aov: number;
-  otherCosts: number;
+  feePerLead: number;
   costPerCustomer: number;
 };
 
@@ -11,7 +11,7 @@ export type Economics = {
   leads: number | null;
   customers: number | null;
   revenue: number | null;
-  otherCosts: number;
+  fee: number | null;
   variable: number | null;
   totalCosts: number | null;
   profit: number | null;
@@ -39,7 +39,7 @@ export const DEMO_INPUTS: Inputs = {
   leadPrice: 120,
   closeRate: 0.65,
   aov: 1500,
-  otherCosts: 0,
+  feePerLead: 100,
   costPerCustomer: 150,
 };
 
@@ -48,7 +48,7 @@ export const EMPTY_INPUTS: Inputs = {
   leadPrice: 0,
   closeRate: 0,
   aov: 0,
-  otherCosts: 0,
+  feePerLead: 0,
   costPerCustomer: 0,
 };
 
@@ -64,25 +64,25 @@ function ratio(numerator: number, denominator: number) {
 }
 
 export function calculate(inputs: Inputs): Economics {
-  const { metaBudget: B, leadPrice: P, closeRate: R, aov: AOV, otherCosts: O, costPerCustomer: C } =
+  const { metaBudget: B, leadPrice: P, closeRate: R, aov: AOV, feePerLead: F, costPerCustomer: C } =
     inputs;
 
   const leads = ratio(B, P);
   const customers = leads == null ? null : leads * R;
   const revenue = customers == null ? null : customers * AOV;
+  const fee = leads == null ? null : leads * F;
   const variable = customers == null ? null : customers * C;
-  const marketing = B + O;
-  const totalCosts = variable == null ? null : marketing + variable;
+  const totalCosts = fee == null || variable == null ? null : B + fee + variable;
   const profit = revenue == null || totalCosts == null ? null : revenue - totalCosts;
   const roas = revenue == null ? null : ratio(revenue, B);
   const cac = customers == null || totalCosts == null ? null : ratio(totalCosts, customers);
 
   const revenuePerLead = AOV * R;
-  const variablePerLead = R * C;
+  const variablePerLead = F + R * C;
   const dbPerLead = revenuePerLead - variablePerLead;
   const dbGrad = ratio(dbPerLead, revenuePerLead);
   const maxLeadPrice = dbPerLead > 0 ? dbPerLead : null;
-  const breakEvenLeads = ratio(marketing, dbPerLead);
+  const breakEvenLeads = ratio(B, dbPerLead);
   const safetyMargin =
     leads == null || breakEvenLeads == null ? null : ratio(leads - breakEvenLeads, leads);
   const breakEvenKroner =
@@ -91,13 +91,13 @@ export function calculate(inputs: Inputs): Economics {
       : breakEvenLeads * revenuePerLead;
   const contributionPerLead = AOV - C;
   const breakEvenCloseRate =
-    leads == null ? null : ratio(marketing, leads * contributionPerLead);
+    leads == null ? null : ratio(B + leads * F, leads * contributionPerLead);
 
   return {
     leads,
     customers,
     revenue,
-    otherCosts: O,
+    fee,
     variable,
     totalCosts,
     profit,

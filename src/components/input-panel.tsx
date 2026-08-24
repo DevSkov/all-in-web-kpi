@@ -20,8 +20,14 @@ const fields: Array<{
   },
   {
     key: "leadPrice",
-    label: "Leadpris",
-    hint: "Samlet pris per lead. Budget divideret med leadpris giver antal leads.",
+    label: "Leadpris (Meta)",
+    hint: "Hvad et lead koster i Meta. Budget divideret med leadpris giver antal leads.",
+    suffix: "kr",
+  },
+  {
+    key: "feePerLead",
+    label: "Leadpris til All-in-Web",
+    hint: "Hvad du betaler All-in-Web per leveret lead — ud over Meta-annoncerne.",
     suffix: "kr",
   },
   {
@@ -35,12 +41,6 @@ const fields: Array<{
     key: "aov",
     label: "Gns. omsætning per kunde",
     hint: "Hvad en gennemsnitlig kunde omsætter for.",
-    suffix: "kr",
-  },
-  {
-    key: "otherCosts",
-    label: "Andre udgifter",
-    hint: "Øvrige markedsføringsomkostninger i måneden, ved siden af leadprisen — fx bureau, tools eller content.",
     suffix: "kr",
   },
   {
@@ -110,7 +110,7 @@ export function InputPanel({
 
       <p className="mt-5 text-xs font-semibold text-muted">
         Demo-udgangspunkt: {DEMO_INPUTS.metaBudget.toLocaleString("da-DK")} kr. Meta,{" "}
-        {DEMO_INPUTS.leadPrice} kr. leadpris, {DEMO_INPUTS.closeRate * 100} % lukkerate.
+        {DEMO_INPUTS.leadPrice} kr. Meta-leadpris, {DEMO_INPUTS.feePerLead} kr. til All-in-Web.
       </p>
     </Card>
   );

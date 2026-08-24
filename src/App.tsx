@@ -31,7 +31,7 @@ export default function App() {
     <Shell onReset={resetInputs}>
       <div className="mx-auto grid w-full max-w-[1500px] gap-5">
         <PageHeader
-          copy="Indtast dine tal og se om annonceringen tjener penge. Alle felter hænger sammen: budget, leadpris, lukkerate og omkostninger regner live."
+          copy="Indtast dine tal og se om annonceringen tjener penge. Alle felter hænger sammen: budget, Meta-leadpris, leadpris til All-in-Web, lukkerate og omkostninger regner live."
           eyebrow="Markedsføringsøkonomi"
           title="Break-even"
         >
