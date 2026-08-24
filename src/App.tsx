@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { BreakEvenCards } from "@/components/break-even-cards";
+import { CustomerProfitCard } from "@/components/customer-profit-card";
 import { Funnel } from "@/components/funnel";
 import { Glossary } from "@/components/glossary";
 import { InputPanel } from "@/components/input-panel";
@@ -56,6 +57,7 @@ export default function App() {
         />
         <Funnel inputs={inputs} result={result} />
         <KpiGrid result={result} />
+        <CustomerProfitCard inputs={inputs} result={result} />
 
         <section className="grid gap-4 xl:grid-cols-[1fr_420px]">
           <PlCard inputs={inputs} result={result} />

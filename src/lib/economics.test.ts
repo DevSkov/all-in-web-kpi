@@ -22,6 +22,9 @@ describe("calculate demo-rækken", () => {
     expect(result.variablePerLead).toBe(197.5);
     expect(result.dbPerLead).toBe(777.5);
     expect(result.dbGrad).toBeCloseTo(0.7974358974358974, 10);
+    expect(result.metaPerCustomer).toBeCloseTo(184.6153846154, 8);
+    expect(result.feePerCustomer).toBeCloseTo(153.8461538462, 8);
+    expect(result.profitPerCustomer).toBeCloseTo(1011.5384615385, 8);
   });
 
   it("udleder break-even", () => {
@@ -62,5 +65,18 @@ describe("guards", () => {
     expect(result.leads).toBeNull();
     expect(result.roas).not.toBe(Number.POSITIVE_INFINITY);
     expect(result.breakEvenCloseRate).toBeNull();
+    expect(result.metaPerCustomer).toBe(0);
+    expect(result.profitPerCustomer).not.toBe(Number.POSITIVE_INFINITY);
+  });
+
+  it("returnerer null per kunde når lukkeraten er 0", () => {
+    const result = calculate({
+      ...DEMO_INPUTS,
+      closeRate: 0,
+    });
+
+    expect(result.metaPerCustomer).toBeNull();
+    expect(result.feePerCustomer).toBeNull();
+    expect(result.profitPerCustomer).toBeNull();
   });
 });

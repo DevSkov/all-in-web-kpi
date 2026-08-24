@@ -17,6 +17,9 @@ export type Economics = {
   profit: number | null;
   roas: number | null;
   cac: number | null;
+  metaPerCustomer: number | null;
+  feePerCustomer: number | null;
+  profitPerCustomer: number | null;
   revenuePerLead: number | null;
   variablePerLead: number | null;
   dbPerLead: number | null;
@@ -76,6 +79,12 @@ export function calculate(inputs: Inputs): Economics {
   const profit = revenue == null || totalCosts == null ? null : revenue - totalCosts;
   const roas = revenue == null ? null : ratio(revenue, B);
   const cac = customers == null || totalCosts == null ? null : ratio(totalCosts, customers);
+  const metaPerCustomer = ratio(P, R);
+  const feePerCustomer = ratio(F, R);
+  const profitPerCustomer =
+    metaPerCustomer == null || feePerCustomer == null || !Number.isFinite(AOV) || !Number.isFinite(C)
+      ? null
+      : AOV - metaPerCustomer - feePerCustomer - C;
 
   const revenuePerLead = AOV * R;
   const variablePerLead = F + R * C;
@@ -103,6 +112,9 @@ export function calculate(inputs: Inputs): Economics {
     profit,
     roas,
     cac,
+    metaPerCustomer,
+    feePerCustomer,
+    profitPerCustomer,
     revenuePerLead: Number.isFinite(revenuePerLead) ? revenuePerLead : null,
     variablePerLead: Number.isFinite(variablePerLead) ? variablePerLead : null,
     dbPerLead: Number.isFinite(dbPerLead) ? dbPerLead : null,

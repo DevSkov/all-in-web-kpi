@@ -21,6 +21,11 @@ const terms = [
       "Alle omkostninger (Meta + All-in-Web + kundeomkostning) per lukket kunde.",
   },
   {
+    term: "Fortjeneste per kunde",
+    meaning:
+      "Omsætning per kunde minus Meta per kunde, All-in-Web per kunde og omkostning per kunde. Meta og All-in-Web divideres med lukkeraten.",
+  },
+  {
     term: "DB per lead",
     meaning:
       "Omsætning per lead minus All-in-Webs leadpris og variable kundeomkostninger per lead. Meta-budgettet holdes ude, fordi det allerede er valgt.",

@@ -25,6 +25,12 @@ describe("calculate demo-rækken", () => {
     assert.equal(result.dbPerLead, 777.5);
     assert.ok(result.dbGrad != null);
     assert.ok(Math.abs((result.dbGrad ?? 0) - 0.7974358974358974) < 1e-10);
+    assert.ok(result.metaPerCustomer != null);
+    assert.ok(Math.abs((result.metaPerCustomer ?? 0) - 184.6153846154) < 1e-8);
+    assert.ok(result.feePerCustomer != null);
+    assert.ok(Math.abs((result.feePerCustomer ?? 0) - 153.8461538462) < 1e-8);
+    assert.ok(result.profitPerCustomer != null);
+    assert.ok(Math.abs((result.profitPerCustomer ?? 0) - 1011.5384615385) < 1e-8);
   });
 
   it("udleder break-even", () => {
@@ -72,5 +78,18 @@ describe("guards", () => {
     assert.equal(result.leads, null);
     assert.notEqual(result.roas, Number.POSITIVE_INFINITY);
     assert.equal(result.breakEvenCloseRate, null);
+    assert.equal(result.metaPerCustomer, 0);
+    assert.notEqual(result.profitPerCustomer, Number.POSITIVE_INFINITY);
+  });
+
+  it("returnerer null per kunde når lukkeraten er 0", () => {
+    const result = calculate({
+      ...DEMO_INPUTS,
+      closeRate: 0,
+    });
+
+    assert.equal(result.metaPerCustomer, null);
+    assert.equal(result.feePerCustomer, null);
+    assert.equal(result.profitPerCustomer, null);
   });
 });
