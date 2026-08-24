@@ -26,9 +26,9 @@ const terms = [
       "Omsætning per kunde minus Meta per kunde, All-in-Web per kunde og omkostning per kunde. Meta og All-in-Web divideres med lukkeraten.",
   },
   {
-    term: "DB per lead",
+    term: "DB per kunde",
     meaning:
-      "Omsætning per lead minus All-in-Webs leadpris og variable kundeomkostninger per lead. Meta-budgettet holdes ude, fordi det allerede er valgt.",
+      "Omsætning per kunde minus All-in-Web per kunde og omkostning per kunde. Meta holdes ude. I procent er det samme tal som DB-graden: dækningsbidrag divideret med omsætning per kunde.",
   },
   {
     term: "Overskud",

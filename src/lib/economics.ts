@@ -20,6 +20,7 @@ export type Economics = {
   metaPerCustomer: number | null;
   feePerCustomer: number | null;
   profitPerCustomer: number | null;
+  dbPerCustomer: number | null;
   revenuePerLead: number | null;
   variablePerLead: number | null;
   dbPerLead: number | null;
@@ -85,6 +86,10 @@ export function calculate(inputs: Inputs): Economics {
     metaPerCustomer == null || feePerCustomer == null || !Number.isFinite(AOV) || !Number.isFinite(C)
       ? null
       : AOV - metaPerCustomer - feePerCustomer - C;
+  const dbPerCustomer =
+    feePerCustomer == null || !Number.isFinite(AOV) || !Number.isFinite(C)
+      ? null
+      : AOV - feePerCustomer - C;
 
   const revenuePerLead = AOV * R;
   const variablePerLead = F + R * C;
@@ -115,6 +120,7 @@ export function calculate(inputs: Inputs): Economics {
     metaPerCustomer,
     feePerCustomer,
     profitPerCustomer,
+    dbPerCustomer,
     revenuePerLead: Number.isFinite(revenuePerLead) ? revenuePerLead : null,
     variablePerLead: Number.isFinite(variablePerLead) ? variablePerLead : null,
     dbPerLead: Number.isFinite(dbPerLead) ? dbPerLead : null,

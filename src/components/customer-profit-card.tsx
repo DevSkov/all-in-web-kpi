@@ -1,7 +1,7 @@
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/cn";
 import type { Economics, Inputs } from "@/lib/economics";
-import { formatDkk } from "@/lib/format";
+import { formatDkk, formatPct } from "@/lib/format";
 
 export function CustomerProfitCard({
   inputs,
@@ -11,13 +11,21 @@ export function CustomerProfitCard({
   result: Economics;
 }) {
   const rows = [
-    { label: "Omsætning per kunde", value: inputs.aov, tone: "revenue" as const },
-    { label: "Meta per kunde", value: result.metaPerCustomer, tone: "cost" as const },
-    { label: "All-in-Web per kunde", value: result.feePerCustomer, tone: "cost" as const },
-    { label: "Omkostning per kunde", value: inputs.costPerCustomer, tone: "cost" as const },
+    { label: "Omsætning per kunde", value: formatDkk(inputs.aov, 2), tone: "revenue" as const },
+    { label: "Meta per kunde", value: formatDkk(result.metaPerCustomer, 2), tone: "cost" as const },
+    {
+      label: "All-in-Web per kunde",
+      value: formatDkk(result.feePerCustomer, 2),
+      tone: "cost" as const,
+    },
+    {
+      label: "Omkostning per kunde",
+      value: formatDkk(inputs.costPerCustomer, 2),
+      tone: "cost" as const,
+    },
     {
       label: "Fortjeneste per kunde",
-      value: result.profitPerCustomer,
+      value: formatDkk(result.profitPerCustomer, 2),
       tone: (result.profitPerCustomer ?? 0) >= 0 ? ("profit" as const) : ("loss" as const),
     },
   ];
@@ -45,7 +53,7 @@ export function CustomerProfitCard({
             key={row.label}
           >
             <span className="text-sm font-black">{row.label}</span>
-            <strong className="text-sm">{formatDkk(row.value, 2)}</strong>
+            <strong className="text-sm">{row.value}</strong>
           </div>
         ))}
       </div>
@@ -54,6 +62,25 @@ export function CustomerProfitCard({
         {formatDkk(inputs.aov, 2)} − {formatDkk(result.metaPerCustomer, 2)} −{" "}
         {formatDkk(result.feePerCustomer, 2)} − {formatDkk(inputs.costPerCustomer, 2)} ={" "}
         {formatDkk(result.profitPerCustomer, 2)}
+      </p>
+
+      <div className="mt-4 grid gap-2 sm:grid-cols-2">
+        <div className="rounded-[var(--radius-card)] border border-line bg-paper-soft px-3 py-3">
+          <p className="text-xs font-black uppercase text-muted-strong">DB per kunde</p>
+          <strong className="display-font mt-2 block text-2xl font-bold leading-none">
+            {formatPct(result.dbGrad)}
+          </strong>
+        </div>
+        <div className="rounded-[var(--radius-card)] border border-line bg-paper-soft px-3 py-3">
+          <p className="text-xs font-black uppercase text-muted-strong">DB i kroner</p>
+          <strong className="display-font mt-2 block text-2xl font-bold leading-none">
+            {formatDkk(result.dbPerCustomer, 2)}
+          </strong>
+        </div>
+      </div>
+      <p className="mt-3 text-xs font-semibold leading-5 text-muted">
+        Dækningsbidraget er fortjenesten før Meta: omsætning minus All-in-Web og kundeomkostning,
+        i procent af omsætningen per kunde.
       </p>
     </Card>
   );

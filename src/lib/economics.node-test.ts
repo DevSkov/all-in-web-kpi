@@ -31,6 +31,8 @@ describe("calculate demo-rækken", () => {
     assert.ok(Math.abs((result.feePerCustomer ?? 0) - 153.8461538462) < 1e-8);
     assert.ok(result.profitPerCustomer != null);
     assert.ok(Math.abs((result.profitPerCustomer ?? 0) - 1011.5384615385) < 1e-8);
+    assert.ok(result.dbPerCustomer != null);
+    assert.ok(Math.abs((result.dbPerCustomer ?? 0) - 1196.1538461538) < 1e-8);
   });
 
   it("udleder break-even", () => {
@@ -91,5 +93,6 @@ describe("guards", () => {
     assert.equal(result.metaPerCustomer, null);
     assert.equal(result.feePerCustomer, null);
     assert.equal(result.profitPerCustomer, null);
+    assert.equal(result.dbPerCustomer, null);
   });
 });

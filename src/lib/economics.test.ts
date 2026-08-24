@@ -25,6 +25,7 @@ describe("calculate demo-rækken", () => {
     expect(result.metaPerCustomer).toBeCloseTo(184.6153846154, 8);
     expect(result.feePerCustomer).toBeCloseTo(153.8461538462, 8);
     expect(result.profitPerCustomer).toBeCloseTo(1011.5384615385, 8);
+    expect(result.dbPerCustomer).toBeCloseTo(1196.1538461538, 8);
   });
 
   it("udleder break-even", () => {
@@ -78,5 +79,6 @@ describe("guards", () => {
     expect(result.metaPerCustomer).toBeNull();
     expect(result.feePerCustomer).toBeNull();
     expect(result.profitPerCustomer).toBeNull();
+    expect(result.dbPerCustomer).toBeNull();
   });
 });
