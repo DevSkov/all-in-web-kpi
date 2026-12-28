@@ -3,16 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Markedsføringsøkonomi | All-in-Web</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <meta name="referrer" content="no-referrer" />
+    <title>Annonceberegneren er flyttet | All-in-Web</title>
+    <link rel="canonical" href="https://all-in-web.dk/annonceberegner" />
+    <noscript><meta http-equiv="refresh" content="0; url=https://all-in-web.dk/annonceberegner" /></noscript>
+    <style>body{background:#faf8f4;color:#1a1d1e;font:18px/1.5 system-ui,sans-serif}main{max-width:36rem;margin:14vh auto;padding:24px}a{color:#084650}</style>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div id="root">
+      <main>
+        <h1>Annonceberegneren er flyttet</h1>
+        <a href="https://all-in-web.dk/annonceberegner">Åbn beregneren på all-in-web.dk</a>
+      </main>
+    </div>
+    <script type="module">
+      if (import.meta.env.DEV) {
+        import("./src/main.tsx");
+      } else {
+        window.location.replace("https://all-in-web.dk/annonceberegner");
+      }
+    </script>
   </body>
 </html>

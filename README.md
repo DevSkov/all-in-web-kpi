@@ -1,23 +1,9 @@
-# All-in-Web KPI break-even
+# All-in-Web annonceberegner
 
-Markedsføringsøkonomi-simulator til kunder. Live: [https://udregn-tal.all-in-web.dk](https://udregn-tal.all-in-web.dk)
+Den aktive beregner ligger på [all-in-web.dk/annonceberegner](https://all-in-web.dk/annonceberegner). Hjemmesiden og Kundehub linker til samme adresse.
 
-Ændringer på `main` bygges og lægges op automatisk via GitHub Actions.
+Det offentlige GitHub Pages-site videresender kun til undersiden. Det sender hverken URL-parametre eller brugerens tidligere gemte tal med. Gamle tal bliver liggende i browseren på det gamle domæne.
 
-```bash
-npm install
-npm run dev
-npm test
-```
+Vedligehold beregneren i All-in-Webs Next.js-projekt under `src/app/(site)/annonceberegner` og `src/components/annonceberegner`. Ændringer her i GitHub-projektet opdaterer kun det gamle site.
 
-Åbn [http://localhost:5173](http://localhost:5173). Tal gemmes i `localStorage`.
-
-## Subdomæne
-
-DNS hos Curanet (navneservere `ns1.curanet.dk` / `ns2.curanet.dk`):
-
-```txt
-CNAME  udregn-tal  DevSkov.github.io
-```
-
-Lad feltet "alias / hostname" være `udregn-tal`, og peg på `DevSkov.github.io.` (med punktum, hvis panelet kræver det). HTTPS aktiveres af GitHub Pages, når DNS er slået igennem.
+Den oprindelige app kan stadig køres lokalt med `npm ci` og `npm run dev`. Kør testene med `npm test`.
